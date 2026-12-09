@@ -1,41 +1,31 @@
 {
-  "name": "fixhub",
-  "version": "0.1.0",
+  "name": "helptab-frontend",
   "private": true,
-  "description": "Hyperlocal Electrical & Home Appliance Repair Platform",
+  "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "dev:backend": "pnpm --filter @fixhub/backend dev",
-    "dev:admin": "pnpm --filter @fixhub/admin dev",
-    "build:backend": "pnpm --filter @fixhub/backend build",
-    "build:admin": "pnpm --filter @fixhub/admin build",
-    "build:shared": "pnpm --filter @fixhub/shared build",
-    "lint": "pnpm -r lint",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
-    "db:generate": "pnpm --filter @fixhub/backend prisma:generate",
-    "db:migrate": "pnpm --filter @fixhub/backend prisma:migrate",
-    "db:seed": "pnpm --filter @fixhub/backend prisma:seed",
-    "db:studio": "pnpm --filter @fixhub/backend prisma:studio",
-    "docker:dev": "docker compose up -d",
-    "docker:down": "docker compose down",
-    "docker:prod": "docker compose -f docker-compose.prod.yml up -d",
-    "prepare": "husky"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.6.1",
-    "@commitlint/config-conventional": "^19.6.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-simple-import-sort": "^12.1.1",
-    "globals": "^17.7.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^15.4.3",
-    "prettier": "^3.4.2",
-    "typescript-eslint": "^8.64.0"
-  },
-  "engines": {
-    "node": ">=20.0.0",
-    "pnpm": ">=9.0.0"
-  },
-  "packageManager": "pnpm@9.15.4"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
 }

@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-canvas: #fbf8f3;
+  --color-canvas-2: #f4efe6;
+  --color-surface: #ffffff;
+  --color-line: #e6dfd3;
+  --color-line-strong: #d3c9b8;
+
+  --color-ink: #1f2328;
+  --color-ink-2: #454b52;
+  --color-ink-3: #636970;
+
+  --color-brand-50: #e9f4f2;
+  --color-brand-100: #cfe7e3;
+  --color-brand-200: #a3d0c9;
+  --color-brand-600: #137068;
+  --color-brand-700: #0f5e5a;
+  --color-brand-800: #0b4744;
+  --color-brand-900: #073330;
+
+  --color-amber-50: #fff6e0;
+  --color-amber-100: #fde9b8;
+  --color-amber-300: #efc565;
+  --color-amber-800: #7a4d00;
+
+  --color-red-50: #fdeeec;
+  --color-red-100: #f9d5d0;
+  --color-red-300: #ec9a8f;
+  --color-red-700: #a4271c;
+  --color-red-800: #85201a;
+
+  --color-green-50: #e9f5ee;
+  --color-green-100: #cbe8d6;
+  --color-green-700: #1d6b3a;
+
+  --color-info-50: #eaf1fb;
+  --color-info-100: #d3e2f6;
+  --color-info-700: #1f4f8f;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 0;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand-700);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #fbf8f3;
+  }
+  button:not(:disabled),
+  [role='button'],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.anim-sheet {
+  animation: sheet-in 160ms ease-out;
+}
+.anim-toast {
+  animation: toast-in 160ms ease-out;
+}
